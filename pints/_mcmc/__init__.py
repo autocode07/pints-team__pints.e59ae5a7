@@ -326,10 +326,6 @@ class MCMCController(object):
         if method is None:
             method = pints.HaarioBardenetACMC
         else:
-            try:
-                ok = issubclass(method, pints.MCMCSampler)
-            except TypeError:   # Not a class
-                ok = False
             if not ok:
                 raise ValueError('Given method must extend pints.MCMCSampler.')
 
